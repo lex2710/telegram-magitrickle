@@ -1,26 +1,25 @@
 # Sources and scope
 
-This repository publishes a MagiTrickle-compatible text subscription at `Telegram.mtrickle`.
+This repository publishes plain-text MagiTrickle subscriptions. MagiTrickle's parser detects newline-separated domain and subnet rules automatically.
 
-The daily GitHub Actions workflow rebuilds it from:
+## Telegram
 
 - Domains: https://github.com/v2fly/domain-list-community/blob/master/data/telegram
 - IP prefixes: https://core.telegram.org/resources/cidr.txt
+- Feed: https://raw.githubusercontent.com/lex2710/telegram-magitrickle/main/Telegram.mtrickle
+- Updated daily at 03:17 UTC.
 
-MagiTrickle's subscription parser accepts newline-separated rules and detects domain, namespace, IPv4 subnet, and IPv6 subnet rule types. The feed is therefore a mixed domain + CIDR feed, not just a domain list.
+## YouTube
+
+- Domains: https://github.com/itdoginfo/allow-domains/blob/main/Services/youtube.lst
+- Raw source: https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Services/youtube.lst
+- Feed: https://raw.githubusercontent.com/lex2710/telegram-magitrickle/main/YouTube.mtrickle
+- Updated daily at 03:29 UTC.
 
 ## Important limitations
 
-- The domain source is a community-maintained list; it can change independently of Telegram.
-- Telegram's official CIDR resource is useful for Telegram-related network routing, but it should not be treated as a guarantee that every media CDN or every peer-to-peer call is covered.
-- Telegram calls may use peer-to-peer paths, and shared CDN ranges can also carry unrelated traffic. This list intentionally does not add broad third-party CDN ranges.
-- MagiTrickle routes domain-derived traffic after DNS observation; CIDR rules are what cover direct-IP Telegram connections.
-- The workflow updates this repository daily at 03:17 UTC and can also be started manually from the Actions tab.
-
-## Subscription URL
-
-```
-https://raw.githubusercontent.com/lex2710/telegram-magitrickle/main/Telegram.mtrickle
-```
-
-Set the subscription interval in MagiTrickle to 86400 seconds (24 hours), and select the AmneziaWG interface for the Telegram subscription.
+- The YouTube feed is domain-only. There is no narrow, official, stable YouTube-only CIDR feed used here.
+- Google publishes broad IP ranges that cover many Google services, not just YouTube. Adding those ranges could route unrelated Google traffic through the VPN, so this repository intentionally does not include them.
+- YouTube video delivery uses Google infrastructure and hostnames can change. The community-maintained domain source is not guaranteed to cover every YouTube feature, embedded player, upload, advertisement, or future endpoint.
+- DNS-derived routing may not catch connections made directly to IP addresses. Test playback, search, login, and apps on your network after enabling the subscription.
+- A domain list is not a guarantee that YouTube will work in every network or ISP environment.
