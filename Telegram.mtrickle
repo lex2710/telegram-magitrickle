@@ -1,4 +1,8 @@
-# Telegram domains (v2fly/domain-list-community)
+# Telegram routing rules for MagiTrickle
+# Generated daily from the upstream sources listed in SOURCES.md
+# Domain rules and subnet/subnet6 rules are auto-detected by MagiTrickle.
+
+# Domains
 cdn-telegram.org
 comments.app
 contest.com
@@ -20,7 +24,8 @@ ton.org
 toncenter.com
 tx.me
 usercontent.dev
-# Telegram IP prefixes (official Telegram CIDR feed)
+
+# IP prefixes
 91.108.56.0/22
 91.108.4.0/22
 91.108.8.0/22
