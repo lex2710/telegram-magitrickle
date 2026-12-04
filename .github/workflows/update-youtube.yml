@@ -1,0 +1,65 @@
+name: Update YouTube routing list
+
+on:
+  schedule:
+    - cron: "29 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and validate upstream YouTube domain list
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error \
+            https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Services/youtube.lst \
+            -o /tmp/youtube.lst
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          raw = Path("/tmp/youtube.lst").read_text(encoding="utf-8")
+          domains = []
+          pattern = re.compile(r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}")
+          for line in raw.splitlines():
+              value = line.strip().lower().rstrip(".")
+              if not value or value.startswith("#"):
+                  continue
+              if not pattern.fullmatch(value):
+                  raise SystemExit(f"Invalid domain in upstream list: {value!r}")
+              if value not in domains:
+                  domains.append(value)
+
+          if len(domains) < 8:
+              raise SystemExit(f"Upstream list unexpectedly short: {len(domains)} domains")
+
+          header = [
+              "# YouTube domain rules for MagiTrickle",
+              "# Source: https://github.com/itdoginfo/allow-domains/blob/main/Services/youtube.lst",
+              "# Generated automatically by GitHub Actions. One domain per line.",
+              "",
+          ]
+          Path("YouTube.mtrickle").write_text("\n".join(header + domains) + "\n", encoding="utf-8")
+          print(f"Validated {len(domains)} YouTube domains")
+          PY
+
+      - name: Commit changes if needed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add YouTube.mtrickle
+          if git diff --cached --quiet; then
+            echo "YouTube list is already up to date."
+          else
+            git commit -m "chore: update YouTube domain list"
+            git push
+          fi
