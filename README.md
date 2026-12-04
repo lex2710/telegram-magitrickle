@@ -1,9 +1,17 @@
-# telegram-magitrickle
+# Routing lists for MagiTrickle
 
-Daily-updated Telegram routing feed for MagiTrickle.
+Daily-updated subscriptions:
 
-- Feed: [Telegram.mtrickle](https://raw.githubusercontent.com/lex2710/telegram-magitrickle/main/Telegram.mtrickle)
-- Sources and limitations: [SOURCES.md](SOURCES.md)
-- Automation: GitHub Actions updates the feed daily at 03:17 UTC.
+- Telegram: [Telegram.mtrickle](https://raw.githubusercontent.com/lex2710/telegram-magitrickle/main/Telegram.mtrickle)
+- YouTube: [YouTube.mtrickle](https://raw.githubusercontent.com/lex2710/telegram-magitrickle/main/YouTube.mtrickle)
 
-The feed includes Telegram-related domains and official Telegram IP prefixes. See SOURCES.md before relying on it as a complete routing list.
+## Automatic updates
+
+- Telegram workflow: daily at 03:17 UTC.
+- YouTube workflow: daily at 03:29 UTC.
+
+Both workflows can also be started manually from the repository's **Actions** tab.
+
+Add each Raw URL as a separate subscription in MagiTrickle, associate it with the desired routing group, and set the subscription refresh interval to 86400 seconds (24 hours).
+
+See [SOURCES.md](SOURCES.md) for source details and limitations.
